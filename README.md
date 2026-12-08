@@ -52,8 +52,9 @@ dribbling, passing, shooting, tackles and keeper saves, a scoreboard
   (canvas drawing, scoreboard, overlays), `shots.js` (staged
   screenshot scenes), `random.js` (seeded random), `main.js` (loop).
 - `screenshots/` — four real renders of the game taken from its own
-  `?shot=` scenes: title, open play at 63:24 with the score 2–1, a
-  goal celebration, and the full-time screen at 90:00.
+  `?shot=` scenes, cover first: open play at 63:24 with the score 2–1,
+  a goal celebration, the title screen, and the full-time screen
+  at 90:00.
 
 ## Run it locally
 
