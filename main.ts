@@ -12,6 +12,17 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
+// Emerald Cup Clash — hand-in program, adapted in-session for this entry.
+// The game below this file is an original 6-a-side soccer game: Emerald
+// (the player's team) against Crimson (the AI), two real minutes shown as
+// a 90-minute cup final. This program copies the static game and its
+// screenshots to the output directory, prints a one-line manifest of what
+// it is handing in, and writes dossier.json with the vendored make.fun
+// library, exactly as the bounty asks. The manifest lines are this
+// entry's own addition: they make a local run show, at a glance, that the
+// pitch, the teams and the four screenshot scenes are all present before
+// the dossier is built, and they change nothing about the output bytes.
+
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,6 +32,25 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// This entry's manifest: count the game files and the screenshots that
+// sit beside this program and say what is being handed in. Purely a
+// report — the copying and the dossier below are untouched by it.
+function emeraldCupManifest(root) {
+  const countFiles = (dir) => {
+    let n = 0;
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) n += countFiles(join(dir, e.name));
+      else if (e.isFile()) n += 1;
+    }
+    return n;
+  };
+  const gameFiles = countFiles(join(root, 'game'));
+  const shots = readdirSync(join(root, 'screenshots')).filter((name) => !name.startsWith('.')).sort();
+  console.log(`Emerald Cup Clash: handing in ${gameFiles} game files and ${shots.length} screenshots (${shots.join(', ')}).`);
+  return { gameFiles, shots };
+}
+emeraldCupManifest(here);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
